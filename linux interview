@@ -1,0 +1,520 @@
+Top Linux Interview Questions and Answers for Freshers & Junior DevOps Engineers
+These are the most important Linux interview questions for Freshers, Junior Linux Administrators, and Junior DevOps Engineers.
+
+I've organized them from basic to practical so you can prepare step by step.
+Level 1: Linux Fundamentals (Most Important)
+1. What is Linux?
+
+Linux is an open-source, Unix-like operating system. It manages hardware, memory, processes, files, and applications.
+
+Examples: Ubuntu, Debian, Fedora, Red Hat, and CentOS.
+
+2. What is the Linux kernel?
+
+The kernel is the core part of Linux. It acts as a bridge between hardware and software.
+
+Its responsibilities include:
+- Process management
+- Memory management
+- Device management
+- File system management
+- Network management
+3. What is the difference between Linux and Windows?
+Linux	Windows
+Open source	Proprietary
+Mostly CLI-based for server administration	GUI-focused
+Highly customizable	Comparatively less customizable
+Commonly used in servers	Commonly used in desktops
+Supports many distributions	Has different Windows editions
+4. What is a Linux distribution?
+
+A Linux distribution is an operating system built using the Linux kernel along with system utilities, package managers, and applications.
+
+Examples: Ubuntu, Debian, Kali Linux, and Fedora.
+
+5. What is a shell in Linux?
+
+A shell is a command-line interface that accepts user commands and communicates with the operating system.
+
+Examples:
+- Bash
+- Zsh
+- Fish
+- Sh
+6. What is the root user?
+
+The root user is the superuser in Linux. It has administrative privileges and can perform almost all system operations.
+
+7. What is the difference between root and a normal user?
+- Root: Has administrative privileges.
+- Normal user: Has limited permissions and cannot perform all system-level operations.
+8. What is CLI?
+
+CLI stands for Command Line Interface. It allows users to interact with the operating system using commands.
+
+9. What is GUI?
+
+GUI stands for Graphical User Interface. It allows users to interact with the operating system through windows, icons, and menus.
+
+10. What is sudo?
+
+sudo allows an authorized user to execute commands with elevated privileges.
+
+Example:
+sudo apt update
+
+
+Level 2: Basic Linux Commands
+These commands are very important in practical interviews.
+No.	Command	Purpose
+11	pwd	Show current directory
+12	ls	List files and folders
+13	ls -la	Show all files with details
+14	cd	Change directory
+15	mkdir	Create directory
+16	rmdir	Remove empty directory
+17	touch	Create an empty file
+18	cat	Display file contents
+19	less	Read a file page by page
+20	cp	Copy files
+21	mv	Move or rename files
+22	rm	Remove files
+23	clear	Clear terminal
+24	whoami	Show current username
+25	date	Display date and time
+11. What is the difference between rm and rmdir?
+- rm: Removes files and can remove directories with -r.
+- rmdir: Removes only empty directories.
+12. How do you create a file in Linux?
+touch file.txt
+
+
+13. How do you create a directory?
+mkdir myfolder
+
+
+14. How do you check the current working directory?
+pwd
+
+
+15. How do you display hidden files?
+ls -a
+
+
+Linux hidden filenames generally start with a dot (.).
+Level 3: File Permissions and Ownership
+Very important for DevOps interviews
+16. What are file permissions in Linux?
+
+Linux provides three basic permissions:
+Permission	Meaning	Numeric value
+Read (r)	Read file	4
+Write (w)	Modify file	2
+Execute (x)	Execute file	1
+Permissions apply to three categories:
+- User (owner)
+- Group
+- Others
+17. Explain chmod.
+
+chmod is used to change file or directory permissions.
+
+Example:
+chmod 755 script.sh
+
+
+Meaning:
+- Owner: Read, Write, Execute (7)
+- Group: Read, Execute (5)
+- Others: Read, Execute (5)
+18. What is chown?
+
+chown changes file or directory ownership.
+
+Example:
+sudo chown ubuntu file.txt
+
+
+Change both owner and group:
+sudo chown ubuntu:developers file.txt
+
+
+19. What is the difference between chmod and chown?
+- chmod: Changes permissions.
+- chown: Changes ownership.
+20. What does chmod 777 mean?
+
+It gives read, write, and execute permissions to everyone.
+chmod 777 file.txt
+
+
+It is generally unsafe because all users can modify the file.
+
+21. How do you check file permissions?
+ls -l
+
+
+Example output:
+-rwxr-xr--
+
+
+Level 4: Process Management
+22. What is a process in Linux?
+
+A process is a running instance of a program.
+
+23. How do you check running processes?
+ps aux
+
+
+24. What is the top command?
+
+The top command displays real-time system information, including CPU usage, memory usage, and running processes.
+top
+
+
+25. What is the difference between top and htop?
+- top: Standard Linux process monitoring tool.
+- htop: Interactive process monitoring tool with a more user-friendly interface.
+26. What is PID?
+
+PID stands for Process ID. Every running process has a unique process ID.
+
+Example:
+ps aux
+
+
+27. How do you kill a process?
+kill PID
+
+
+Forcefully terminate a process:
+kill -9 PID
+
+
+28. What is the difference between kill and kill -9?
+- kill: Normally sends SIGTERM (15), allowing the process to shut down gracefully.
+- kill -9: Sends SIGKILL, which forces termination.
+29. What is a background process?
+
+A process running without occupying the current terminal session.
+
+Example:
+python app.py &
+
+
+30. How do you check CPU usage?
+top
+
+
+Or:
+mpstat
+
+
+The mpstat command may require the sysstat package.
+Level 5: Linux File System
+31. What is the Linux file system?
+
+It is the structure used by Linux to organize and store files and directories.
+
+32. Explain important Linux directories.
+Directory	Purpose
+/	Root directory
+/home	User home directories
+/root	Root user's home
+/etc	Configuration files
+/var	Logs and variable data
+/tmp	Temporary files
+/bin	Essential user commands
+/usr	User applications and utilities
+/boot	Boot-related files
+/dev	Device files
+/opt	Optional software
+33. What is the difference between absolute and relative paths?
+
+Absolute path starts from /.
+/home/ubuntu/file.txt
+
+
+Relative path starts from the current directory.
+documents/file.txt
+
+
+34. What is /etc/passwd?
+
+It stores user account information such as username, UID, GID, home directory, and login shell.
+
+35. What is /etc/shadow?
+
+It stores password hashes and password-aging information. Access is restricted.
+
+36. Where are Linux system logs stored?
+
+Commonly in:
+/var/log/
+
+
+To check system logs:
+sudo journalctl
+
+
+Level 6: Networking Commands
+Important for Junior DevOps Engineer
+37. How do you check the IP address in Linux?
+ip addr
+
+
+38. What is the ping command?
+
+ping checks network connectivity between two hosts using ICMP echo requests.
+ping google.com
+
+
+39. What is SSH?
+
+SSH stands for Secure Shell. It provides secure remote access to another Linux machine.
+ssh username@server_ip
+
+
+40. What is the difference between HTTP and HTTPS?
+- HTTP: Transfers web data without TLS encryption.
+- HTTPS: Uses TLS to encrypt communication.
+41. What is DNS?
+
+DNS stands for Domain Name System. It translates domain names into IP addresses.
+
+42. What is the netstat command?
+
+It displays network connections, routing tables, and listening ports.
+netstat -tulnp
+
+
+Modern alternative:
+ss -tulnp
+
+
+43. How do you check which process is using port 8080?
+sudo ss -tulnp | grep :8080
+
+
+44. What is curl?
+
+curl is used to transfer data and test HTTP requests from the command line.
+curl https://google.com
+
+
+45. What is the difference between wget and curl?
+- wget: Commonly used to download files.
+- curl: Used for transferring data and testing APIs and HTTP requests.
+Level 7: Package Management
+46. What is a package manager?
+
+A package manager installs, updates, and removes software on Linux.
+
+Examples:
+- Ubuntu/Debian: APT
+- Red Hat: DNF
+- Fedora: DNF
+47. How do you install a package in Ubuntu?
+sudo apt update
+sudo apt install nginx
+
+
+48. How do you remove a package?
+sudo apt remove nginx
+
+
+49. What is the difference between apt update and apt upgrade?
+- apt update: Refreshes package information.
+- apt upgrade: Installs available package updates.
+50. How do you check the installed version of Linux?
+cat /etc/os-release
+
+
+Level 8: Storage and System Monitoring
+51. How do you check disk space?
+df -h
+
+
+52. How do you check directory size?
+du -sh /home
+
+
+53. How do you check RAM usage?
+free -h
+
+
+54. How do you check system uptime?
+uptime
+
+
+55. What is swap memory?
+
+Swap is disk space used as virtual memory when physical RAM is insufficient.
+
+56. How do you check mounted disks?
+lsblk
+
+
+57. How do you check system logs for errors?
+sudo journalctl -p err
+
+
+Level 9: Shell Scripting and DevOps Questions
+58. What is shell scripting?
+
+Shell scripting is writing a series of commands in a file to automate repetitive tasks.
+
+Example:
+#!/bin/bash
+
+echo "Hello DevOps"
+
+
+Run it:
+chmod +x script.sh
+./script.sh
+
+
+59. What is a shebang?
+
+A shebang specifies which interpreter should execute a script.
+#!/bin/bash
+
+
+60. What is a cron job?
+
+Cron is a Linux utility used to schedule commands or scripts at specific times.
+
+Example:
+crontab -e
+
+
+Run a script every day at midnight:
+0 0 * * * /home/ubuntu/backup.sh
+
+
+61. What is the difference between hard link and soft link?
+Hard Link	Soft Link
+Points to the same inode	Points to a pathname
+Usually cannot cross filesystems	Can cross filesystems
+Works even if original filename is deleted	Breaks if target is removed
+Commands:
+ln file.txt hardlink.txt
+ln -s file.txt softlink.txt
+
+
+62. What is an environment variable?
+
+An environment variable stores configuration information used by processes.
+
+Example:
+echo $PATH
+
+
+Set a variable:
+export APP_ENV=production
+
+
+63. What is grep?
+
+grep searches for specific text or patterns inside files.
+grep "error" app.log
+
+
+64. What is the difference between grep, find, and locate?
+- grep: Searches text inside files.
+- find: Searches files and directories by name, type, etc.
+- locate: Searches filenames using an indexed database.
+65. What is a pipe in Linux?
+
+A pipe (|) sends the output of one command as input to another command.
+
+Example:
+ps aux | grep nginx
+
+
+Level 10: Practical Linux Troubleshooting Questions
+High priority for junior DevOps interviews
+66. Your Linux server is running slowly. How will you troubleshoot it?
+
+I would follow these steps:
+1. Check CPU usage using top.
+2. Check memory using free -h.
+3. Check disk space using df -h.
+4. Check disk usage using du -sh.
+5. Check system logs using journalctl.
+6. Identify processes consuming excessive resources.
+67. Your disk is 100% full. What will you do?
+
+First, identify which filesystem is full:
+df -h
+
+
+Find large directories:
+sudo du -ah /var | sort -rh | head -20
+
+
+Check logs and temporary files, then safely clean unnecessary data.
+
+68. Nginx is not running. How will you troubleshoot it?
+
+Check service status:
+sudo systemctl status nginx
+
+
+Check logs:
+sudo journalctl -u nginx -n 50
+
+
+Check configuration:
+sudo nginx -t
+
+
+Start the service if appropriate:
+sudo systemctl start nginx
+
+
+69. A website is not opening on your Linux server. What will you check?
+1. Check internet connectivity using ping.
+2. Check DNS using nslookup.
+3. Check the web server status.
+4. Check whether port 80 or 443 is listening.
+5. Check firewall rules.
+6. Check application logs.
+70. How do you restart a Linux service?
+sudo systemctl restart nginx
+
+
+71. How do you enable a service at boot time?
+sudo systemctl enable nginx
+
+
+72. What is systemctl?
+
+systemctl is a command-line utility used to manage systemd services and system states.
+
+73. What is the difference between restart and reload?
+- Restart: Stops and starts the service again.
+- Reload: Asks the service to reload its configuration without a full restart, if supported.
+74. What is a zombie process?
+
+A zombie process is a process that has terminated but whose exit status has not yet been collected by its parent process.
+
+75. What is an orphan process?
+
+An orphan process is a process whose parent has terminated. It is typically adopted by PID 1 or another designated subreaper.
+Practical commands you should execute on your Ubuntu/WSL Linux
+Since practical Linux knowledge matters in DevOps interviews, practice these commands yourself.
+Task	Command
+Check Linux version	uname -a
+Check hostname	hostname
+Check IP address	ip addr
+Check RAM	free -h
+Check disk	df -h
+Check CPU/processes	top
+Check running services	systemctl list-units --type=service
+Check logs	journalctl -xe
+Check users	cat /etc/passwd
+Check open ports	sudo ss -tulnp
+Check Docker	docker ps -a
